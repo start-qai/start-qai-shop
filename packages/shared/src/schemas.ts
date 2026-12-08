@@ -67,7 +67,7 @@ export const AddToCartSchema = z.object({
 });
 
 export const UpdateCartItemSchema = z.object({
-  quantity: z.number().int().positive("Ilość musi być większa od zera").max(MAX_CART_ITEM_QUANTITY),
+  quantity: z.number().int().max(MAX_CART_ITEM_QUANTITY),
 });
 
 /* --------------------------- Checkout --------------------------- */

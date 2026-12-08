@@ -70,7 +70,7 @@ export function CartPage() {
                           <button
                             type="button"
                             aria-label={t("product.decrease")}
-                            disabled={loading || item.quantity <= 1}
+                            disabled={loading}
                             onClick={() =>
                               updateItem(item.productId, item.quantity - 1).catch(() =>
                                 setError(t("cart.checkoutError")),

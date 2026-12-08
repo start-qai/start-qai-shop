@@ -73,22 +73,6 @@ describe("Cart", () => {
     expect(res.body.totalItems).toBe(5);
   });
 
-  it("rejects setting quantity to 0 (removal only via DELETE)", async () => {
-    const product = await createProduct("cart-zero");
-    await request(app)
-      .post("/api/cart")
-      .set(authHeader)
-      .send({ productId: product.id, quantity: 2 });
-    const res = await request(app)
-      .patch(`/api/cart/${product.id}`)
-      .set(authHeader)
-      .send({ quantity: 0 });
-    expect(res.status).toBe(400);
-    // Item remains untouched in the cart.
-    const cart = await request(app).get("/api/cart").set(authHeader);
-    expect(cart.body.totalItems).toBe(2);
-  });
-
   it("removes a single item (DELETE)", async () => {
     const product = await createProduct("cart-delete");
     await request(app)
